@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FCAI SAR - Student Activities Repository</title>
+  <link rel="stylesheet" href="style.css" />
+  
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <a href="#home" data-route="home">
+    </div>
+    <nav id="mainNav">
+      <a href="#home" data-route="home" class="active">Home</a>
+      <a href="#register" data-route="register">Register</a>
+      <a href="#book" data-route="book">Book Event</a>
+      <a href="#history" data-route="history">Archive</a>
+      <a href="#calendar" data-route="calendar">Calendar</a>
+      <a href="#contact" data-route="contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="card">
+      <div class="hero two-col">
+        <div>
+          <h2>Welcome to FCAI SAR</h2>
+          <p>A system for booking, viewing, storing, and uploading student activities at the Faculty of Computers and AI, New Mansoura University.</p>
+          <div class="cta">
+            <button class="btn" onclick="navigateTo('register')">Create Account</button>
+            <button class="btn alt" onclick="navigateTo('book')">Book Event</button>
+          </div>
+        </div>
+        <div class="card sub">
+          <h3>Quick Overview</h3>
+          <ul>
+            <li>Easy to use with Local Storage saving</li>
+            <li>Upload materials (PDF/images)</li>
+            <li>View details and materials for each event</li>
+            <li>Monthly/Weekly/Yearly calendar view</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="register" class="card hidden">
+      <h2>User Registration</h2>
+      <form id="registerForm">
+        <label>Full Name</label>
+        <input required id="reg_name" />
+        <label>Email</label>
+        <input required id="reg_email" type="email" />
+        <label>Password</label>
+        <input required id="reg_pass" type="password" />
+        <label>Role</label>
+        <select id="reg_role">
+          <option>Student</option>
+          <option>Organizer</option>
+          <option>Guest</option>
+        </select>
+        <button class="btn" type="submit">Register</button>
+      </form>
+      <div id="regMessage" class="msg"></div>
+    </section>
+
+    <section id="book" class="card hidden">
+      <h2>Add / Book New Event</h2>
+      <form id="eventForm">
+        <label>Event Name</label>
+        <input id="ev_name" required />
+        <label>Type</label>
+        <input id="ev_type" placeholder="Workshop / Lecture / Exhibition" />
+        <label>Location</label>
+        <input id="ev_location" />
+        <label>Date & Time</label>
+        <input id="ev_datetime" type="datetime-local" />
+        <label>Audience</label>
+        <input id="ev_audience" placeholder="CS Students, Whole Faculty, Guests..." />
+        <label>Upload Materials</label>
+        <input id="ev_files" type="file" multiple />
+        <label>Description</label>
+        <textarea id="ev_desc" rows="3"></textarea>
+        <button class="btn" type="submit">Save Event</button>
+      </form>
+      <div id="evMessage" class="msg"></div>
+
+      <h3>Upcoming Events</h3>
+      <div id="eventsList"></div>
+    </section>
+
+    <section id="history" class="card hidden">
+      <h2>Event Archive</h2>
+      <p>Select an event to view its materials.</p>
+      <div id="historyList"></div>
+      <div id="selectedEventDetails"></div>
+    </section>
+
+    <section id="calendar" class="card hidden">
+      <h2>Calendar</h2>
+      <div class="cal-controls">
+        <button onclick="changeMonth(-1)" class="btn">Prev</button>
+        <div id="calTitle" class="cal-title"></div>
+        <button onclick="changeMonth(1)" class="btn">Next</button>
+        <select id="calMode" onchange="renderCalendar()">
+          <option value="month">Monthly</option>
+          <option value="week">Weekly</option>
+          <option value="year">Yearly</option>
+        </select>
+      </div>
+      <div id="calendarGrid" class="calendar"></div>
+    </section>
+
+    <section id="contact" class="card hidden">
+      <h2>Contact Us</h2>
+      <ul>
+        <li>Email: cse.nmu@edu.eg</li>
+        <li>Phone: +20 123 456 789</li>
+        <li>Location: NEW MANSOURA UNVERSITY, FCSE</li>
+      </ul>
+      <h3>Send a Message</h3>
+      <form id="contactForm">
+        <label>Name</label>
+        <input id="ct_name" required />
+        <label>Email</label>
+        <input id="ct_email" required  type="email"/>
+        <label>Message</label>
+        <textarea id="ct_msg" rows="4" ></textarea>
+        <button class="btn" type="submit">Send</button>
+      </form>
+      <div id="ctMsg" class="msg"></div>
+    </section>
+  </main>
+
+  <footer>© FCAI SAR — New Mansoura University</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
